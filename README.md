@@ -12,15 +12,35 @@ FlakeGuard ingests CI test results and identifies tests that pass and fail on th
 
 ## Setup
 
-1. Start MongoDB locally or create a MongoDB Atlas cluster.
-2. Copy `.env.example` to `.env` and set `MONGODB_URI`.
-3. Install dependencies:
+### Prerequisites
+
+- Node.js and npm
+- MongoDB local installation or MongoDB Atlas
+
+### Installation
+
+1. Clone the repository:
+
+```powershell
+git clone https://github.com/Harinivutukuru07/FlakyTest.git
+cd FlakyTest
+```
+
+2. Install dependencies:
 
 ```powershell
 npm install
+npm install --prefix server
 npm install --prefix client
-npm install concurrently --save-dev
 ```
+
+3. Configure environment variables:
+
+```powershell
+copy .env.example .env
+```
+
+Set your MongoDB connection string in `.env`.
 
 4. Seed demo data:
 
@@ -28,14 +48,14 @@ npm install concurrently --save-dev
 npm run seed
 ```
 
-5. Start the API and client:
+5. Start the application:
 
 ```powershell
 npm run dev
 ```
 
-- Dashboard: `http://localhost:5173`
-- API: `http://localhost:5000`
+- Frontend: [http://localhost:5173](http://localhost:5173)
+- Backend: [http://localhost:5000](http://localhost:5000)
 
 ## API
 
@@ -70,9 +90,21 @@ flakiness = flaky commits / total commits test ran on
 
 Labels are configured in `server/src/services/flakiness.js`: 0 is Stable, above 0 and below 0.25 is Suspect, and 0.25 or above is Flaky.
 
-## Tests
+## Testing
+
+Run backend unit tests:
 
 ```powershell
 npm test
+```
+
+Build the frontend for production:
+
+```powershell
 npm run build
 ```
+
+### Test Results
+
+- Backend unit tests: 5 passed.
+- Frontend production build: successful.
